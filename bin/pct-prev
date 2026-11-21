@@ -1,16 +1,18 @@
 #!/bin/bash
 THRESHOLD="${THRESHOLD:-2}"
+# IGNORE="${IGNORE:-firefox,chromium,vlc}"
  
 # Current position in seconds (may be fractional, e.g. "0.482000")
-if ! pos=$(playerctl position 2>/dev/null); then
+if ! pos=$(~/bin/playerct position 2>/dev/null); then
+    echo "fail"
     exit 1
 fi
- 
+
 result=$(echo "$pos < $THRESHOLD" | bc)
 if [ $result -eq 1 ]; then
-    playerctl previous
+    ~/bin/playerct previous
 else
-    playerctl position 0
+    ~/bin/playerct position 0
 fi
  
 

@@ -88,6 +88,7 @@ bindsym $mod+shift+x exec --no-startup-id xkill
 bindsym $mod+d exec --no-startup-id rofi -case-smart -show drun 
 bindsym $mod+Tab exec --no-startup-id rofi -case-smart -show window 
 bindsym $mod+shift+f exec --no-startup-id rofi -case-smart -show filebrowser 
+bindsym --release $mod+z exec --no-startup-id rofi -lines 10 -show search -modi search:~/bin/rofi-web-search.py -i -p "Search: "
 # bindsym $mod+p exec --no-startup-id bwmenu
 #bindsym $mod+shift+s exec rofi -show ssh 
 
@@ -221,6 +222,9 @@ bindsym $mod+Ctrl+comma exec --no-startup-id ~/.config/i3/reorder_workspace.sh l
 bindsym $mod+Ctrl+period exec --no-startup-id ~/.config/i3/reorder_workspace.sh right
 bindsym $mod+Ctrl+space exec --no-startup-id ~/bin/emacs.sh
 bindsym $mod+Ctrl+c exec --no-startup-id ~/bin/capture.sh
+bindsym $mod+Ctrl+a exec --no-startup-id ~/bin/agenda.sh
+for_window [title="capture popup"] floating enable
+for_window [title="agenda popup"] floating enable
 bindsym $mod+shift+u exec --no-startup-id ~/.config/i3/i3keys.sh
 bindsym $mod+Shift+e move container to output left
 bindsym $mod+x focus output next
@@ -363,14 +367,16 @@ bindsym XF86AudioLowerVolume exec --no-startup-id ~/bin/exp-volume down
 for_window [class="ncmpcpp"] move scratchpad
 for_window [class="Ario"] move scratchpad
 for_window [class="feishin"] move scratchpad
-for_window [class="Strawberry"] move scratchpad
+# for_window [class="Strawberry"] move scratchpad
 # exec --no-startup-id mpDris2
 # exec --no-startup-id alacritty --class ncmpcpp -e ncmpcpp
 # exec --no-startup-id mpc repeat
 # exec --no-startup-id ario
 # exec --no-startup-id feishin
 # bindsym $mod+s [class="ncmpcpp"] scratchpad show
-bindsym $mod+s [class="Strawberry"] scratchpad show
+# bindsym $mod+s [class="Strawberry"] scratchpad show
+bindsym $mod+s exec --no-startup-id ~/bin/show-strawberry.sh
+for_window [class="Strawberry"] floating enable
 # bindsym $mod+s [class="feishin"] scratchpad show
 # bindsym $mod+s [class="Ario"] scratchpad show
 

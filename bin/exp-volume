@@ -13,7 +13,7 @@ case "${1:-}" in
 esac
  
 # Get the current volume
-if ! cur=$(playerctl volume 2>/dev/null); then
+if ! cur=$(~/bin/playerct volume 2>/dev/null); then
     exit 1
 fi
  
@@ -32,5 +32,5 @@ BEGIN {
     printf "%.4f", n
 }')
  
-playerctl volume "$new"
+~/bin/playerct volume "$new"
 
