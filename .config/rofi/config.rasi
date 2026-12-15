@@ -146,3 +146,5 @@ configuration {
 }
 /*@import "~/.config/rofi/sidebar-modified.rasi"*/
 /* @import "/usr/share/rofi/themes/sidebar.rasi" */
+
+@theme "/usr/share/rofi/themes/Arc-Dark.rasi"
