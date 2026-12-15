@@ -1,26 +1,29 @@
 #+Title: Configuration
 #+AUTHOR: Daniel Profili
+#+DATE: 2026-11-05
+
+#+begin_src emacs-lisp
+  ;;-*- lexical-binding: t; -*-                               
+#+end_src
 
  #+begin_src emacs-lisp
-   ;; ▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄ ▄▄    ▄ ▄▄▄▄▄▄▄ ▄▄▄ ▄▄▄▄▄▄▄      ▄▄▄▄▄▄▄ ▄▄▄▄▄▄   ▄▄▄▄▄▄▄ 
-   ;;█       █       █  █  █ █       █   █       █    █       █   ▄  █ █       █
-   ;;█       █   ▄   █   █▄█ █    ▄▄▄█   █   ▄▄▄▄█    █   ▄   █  █ █ █ █   ▄▄▄▄█
-   ;;█     ▄▄█  █ █  █       █   █▄▄▄█   █  █  ▄▄     █  █ █  █   █▄▄█▄█  █  ▄▄ 
-   ;;█    █  █  █▄█  █  ▄    █    ▄▄▄█   █  █ █  █▄▄▄ █  █▄█  █    ▄▄  █  █ █  █
-   ;;█    █▄▄█       █ █ █   █   █   █   █  █▄▄█ █   ██       █   █  █ █  █▄▄█ █
-   ;;█▄▄▄▄▄▄▄█▄▄▄▄▄▄▄█▄█  █▄▄█▄▄▄█   █▄▄▄█▄▄▄▄▄▄▄█▄▄▄██▄▄▄▄▄▄▄█▄▄▄█  █▄█▄▄▄▄▄▄▄█
+   ;;                      _____.__                               
+   ;;   ____  ____   _____/ ____\__| ____      ___________  ____  
+   ;; _/ ___\/  _ \ /    \   __\|  |/ ___\    /  _ \_  __ \/ ___\ 
+   ;; \  \__(  <_> )   |  \  |  |  / /_/  >  (  <_> )  | \/ /_/  >
+   ;;  \___  >____/|___|  /__|  |__\___  / /\ \____/|__|  \___  / 
+   ;;      \/           \/        /_____/  \/            /_____/  
  #+end_src
 
 * Package Setup
-** Add =org= and =melpa= to package archives.
+** Add =org= and =melpa= to package archives
 #+BEGIN_SRC emacs-lisp
 (require 'package)
-
 (add-to-list 'package-archives '("org" . "http://orgmode.org/elpa/"))
 (add-to-list 'package-archives '("melpa" . "http://melpa.org/packages/"))
 (add-to-list 'package-archives '("melpa-stable" . "http://stable.melpa.org/packages/"))
 #+END_SRC
-** Don't enable packages when emacs starts; do it lazily.
+** Lazy enabling of packages
 #+BEGIN_SRC emacs-lisp
 (setq package-enable-at-startup nil)
 #+END_SRC
@@ -28,7 +31,7 @@
 #+begin_src emacs-lisp
   (setq use-package-always-ensure t)
 #+end_src
-** Initialize packages and install =use-package= if necessary.
+** Initialize packages and install =use-package= (if necessary)
 #+BEGIN_SRC emacs-lisp
   (package-initialize)
   (unless (package-installed-p 'use-package)
@@ -45,10 +48,12 @@
 #+END_SRC
 * General Emacs settings
 ** Initial setup
-*** General Emacs settings.
+*** General Emacs settings
 #+begin_src emacs-lisp
   (use-package emacs
     :init
+    ;; Stop cursor going into minibuffer prompt
+    ;; http://xahlee.info/emacs/emacs/emacs_stop_cursor_enter_prompt.html
     (setq minibuffer-prompt-properties
           '(read-only t cursor-intangible t face minibuffer-prompt))
     (add-hook 'minibuffer-setup-hook #'cursor-intangible-mode)
@@ -58,6 +63,7 @@
           #'command-completion-default-include-p)
 
     ;; Some general options
+    ;; these are self-explanatory...
     (setq enable-recursive-minibuffers t
           require-final-newline t
           load-prefer-newer t
@@ -65,13 +71,11 @@
           inhibit-startup-screen t
           ring-bell-function 'ignore
           help-window-select t
-
           )
 
     ;; General modes
     (global-auto-revert-mode 1)
     (add-hook 'dired-mode-hook 'auto-revert-mode)
-    (display-time-mode t)
     (save-place-mode 1)
     (toggle-scroll-bar -1)
     (scroll-bar-mode -1)
@@ -89,6 +93,7 @@
     (general-auto-unbind-keys)
     :config
     (general-override-mode)
+    ;; leader key 
     (general-create-definer my-leader-def
       :keymaps '(visual normal motion)
       :prefix ",")
@@ -110,18 +115,18 @@
 
   ;; (keymap-unset evil-motion-state-map "<RET>" t)
 #+end_src
-** Start the emacs server, if it isn't already running.
+** Start the emacs server 
 #+BEGIN_SRC emacs-lisp
   (require 'server)
   (unless (server-running-p)
     (server-start))
 #+END_SRC
-** Save =custom= settings elsewhere.
+** Save =custom= settings elsewhere
 #+BEGIN_SRC emacs-lisp
 (setq custom-file "~/.emacs.d/custom.el")
 (load custom-file)
 #+END_SRC
-** Use (visual) line numbers in all buffers by default.
+** Use (visual) line numbers in all buffers by default
 #+BEGIN_SRC emacs-lisp
   ;; (setq-default display-line-numbers 'visual
   ;; 	      display-line-numbers-widen t)
@@ -129,25 +134,25 @@
   ;;               display-line-numbers-widen nil)
   (add-hook 'prog-mode-hook (lambda () (setq-local display-line-numbers 'visual)))
 #+END_SRC
-** Set UTF-8 encoding.
+** Set UTF-8 encoding
 #+BEGIN_SRC emacs-lisp
 (set-language-environment "UTF-8")
 (set-default-coding-systems 'utf-8)
 #+END_SRC
-** Adjust garbage collection to stop org from slowing down.
+** Adjust garbage collection to stop org from slowing down
 #+BEGIN_SRC emacs-lisp
 (setq gc-cons-threshold (* 511 1024 1024))
 (setq gc-cons-percentage 0.5)
 (run-with-idle-timer 5 t 'garbage-collect)
 (setq garbage-collection-messages nil)
 #+END_SRC
-** Set frame title.
+** Set frame title
 #+BEGIN_SRC emacs-lisp
   (setq frame-title-format
         '(buffer-name-name "%f"
                            (dired-directory dired-directory "%b")))
 #+END_SRC
-** Disable backup files.
+** Disable backup files
 #+BEGIN_SRC emacs-lisp
 (setq make-backup-files nil)
 (setq auto-save-default nil)
@@ -166,62 +171,56 @@
   (add-to-list 'default-frame-alist '(alpha-background . 90))
 #+end_src
 * Packages
-** =diminish=
-*** Hide some useless minor modes from the modeline.
-#+BEGIN_SRC emacs-lisp
-  (use-package delight)
-#+END_SRC
-** =evil-mode=
-*** General
-**** Set some convenience settings (like using =C-u= to scroll up, auto-indent, etc).
-#+BEGIN_SRC emacs-lisp
-(setq evil-want-C-u-scroll t)
-(setq evil-auto-indent t)
-(setq evil-backspace-join-lines t)
-;(evil-global-set-key 'normal (kbd "RET") 'newline-and-indent)
-#+END_SRC
-**** Initialize =evil=.
-#+BEGIN_SRC emacs-lisp
-  (setq evil-want-keybinding nil
-        evil-want-integration t)
-  (use-package evil)
-  (use-package evil-collection
-    :after evil
+** =evil-mode=: vim emulation
+*** Settings
+#+begin_src emacs-lisp
+  (setq evil-want-C-u-scroll t
+        evil-auto-indent t
+        evil-backspace-join-lines t
+        evil-want-fine-undo t
+        evil-move-beyond-eol t)
+#+end_src
+*** Initialize 
+#+begin_src emacs-lisp
+    ;; only use evil in editable buffers
+    ;; https://www.reddit.com/r/emacs/comments/1n2dwv4/my_solution_for_evil_mode_only_enable/
+  (use-package evil
     :ensure t
-    :config (evil-collection-init))
-#+END_SRC
-**** Start =evil-mode=!
-#+BEGIN_SRC emacs-lisp
-(evil-mode t)
-#+END_SRC
-**** Make everything normal/motion state.
-#+BEGIN_SRC emacs-lisp
-  (setq evil-emacs-state-modes nil)
-  (setq evil-insert-state-modes '(eshell-mode))
-#+END_SRC
-**** =evil-better-visual-line=
-This is a package designed to improve visual-line-mode slightly, by adding visual line keymaps and other changes.
+    :pin melpa
+    :init
+    (setopt evil-default-state 'emacs)
+    (setopt evil-emacs-state-modes nil)
+    (setopt evil-insert-state-modes nil)
+    (setopt evil-motion-state-modes nil)
+    (setopt evil-normal-state-modes nil)
+    :hook
+    ;; this line is a headache
+    (change-major-mode . evil-change-to-initial-state)
 
+    ;; fix for agenda mode ignoring the above
+    ;; https://emacs.stackexchange.com/questions/70876/disable-evil-mode-in-specific-mode-doesnt-work-half-the-time
+    ;; makes me want to die
+    (org-agenda-mode . turn-off-evil-mode)
+
+    (after-change-major-mode
+     . (lambda ()
+         (when (and (bound-and-true-p evil-local-mode)
+                    (not buffer-read-only)
+                    (not (evil-normal-state-p)))
+           (evil-normal-state))))
+    :config
+    (evil-mode +1)
+    (evil-set-undo-system 'undo-redo)
+    )
+#+end_src
+*** =evil-better-visual-line=
 #+BEGIN_SRC emacs-lisp
   (use-package evil-better-visual-line
     :ensure t
     :config
     (evil-better-visual-line-on))
 #+END_SRC
-*** Leader key
-**** Create a new keymap for the leader key (=\=). 
- #+BEGIN_SRC emacs-lisp
- #+END_SRC
 *** Keybindings
-**** Compile shortcuts
-***** Shortcuts for =compile= and =recompile=
-#+BEGIN_SRC emacs-lisp
-  (my-leader-def
-    :keymaps 'normal
-    "ee" 'compile
-    "re" 'recompile)
-#+END_SRC
-
 **** Define shortcut for editing configuration.
  #+BEGIN_SRC emacs-lisp
    (my-leader-def
@@ -229,8 +228,7 @@ This is a package designed to improve visual-line-mode slightly, by adding visua
      "ev" '(lambda () (interactive) (find-file-other-window "~/.emacs.d/config.org"))
      "sv" '(lambda () (interactive) (load user-init-file)))
  #+END_SRC
-**** Bind enter to =newline-and-indent=.
-**** Move up/down by visual lines in normal, visual, and visual line modes.
+**** Move up/down by visual lines in normal, visual, and visual line modes
 #+BEGIN_SRC emacs-lisp
   (general-mmap
    "j" 'evil-next-visual-line
@@ -250,48 +248,7 @@ For visual-line mode, a custom function has to be defined.
 
   ;; (define-key evil-visual-state-map "j" 'myevil-next-visual-line)
   ;; (define-key evil-visual-state-map "k" '(lambda() (interactive) (myevil-next-visual-line -1)))
-#+END_SRC
-**** Shift-tab in insert mode to the next bracket.
-#+BEGIN_SRC emacs-lisp
-  (defvar xah-brackets nil "string of left/right brackets pairs.")
-  (setq xah-brackets "()[]{}<>（）［］｛｝⦅⦆〚〛⦃⦄“”‘’‹›«»「」〈〉《》【】〔〕⦗⦘『』〖〗〘〙｢｣⟦⟧⟨⟩⟪⟫⟮⟯⟬⟭⌈⌉⌊⌋⦇⦈⦉⦊❛❜❝❞❨❩❪❫❴❵❬❭❮❯❰❱❲❳〈〉⦑⦒⧼⧽﹙﹚﹛﹜﹝﹞⁽⁾₍₎⦋⦌⦍⦎⦏⦐⁅⁆⸢⸣⸤⸥⟅⟆⦓⦔⦕⦖⸦⸧⸨⸩｟｠⧘⧙⧚⧛⸜⸝⸌⸍⸂⸃⸄⸅⸉⸊᚛᚜༺༻༼༽⏜⏝⎴⎵⏞⏟⏠⏡﹁﹂﹃﹄︹︺︻︼︗︘︿﹀︽︾﹇﹈︷︸")
-
-  (defvar xah-left-brackets '("(" "{" "[" "<" "〔" "【" "〖" "〈" "《" "「" "『" "“" "‘" "‹" "«" )
-    "List of left bracket chars.")
-  (progn
-  ;; make xah-left-brackets based on xah-brackets
-    (setq xah-left-brackets '())
-    (dotimes ($x (- (length xah-brackets) 1))
-      (when (= (% $x 2) 0)
-        (push (char-to-string (elt xah-brackets $x))
-              xah-left-brackets)))
-    (setq xah-left-brackets (reverse xah-left-brackets)))
-
-  (defvar xah-right-brackets '(")" "]" "}" ">" "〕" "】" "〗" "〉" "》" "」" "』" "”" "’" "›" "»")
-    "list of right bracket chars.")
-  (progn
-    (setq xah-right-brackets '())
-    (dotimes ($x (- (length xah-brackets) 1))
-      (when (= (% $x 2) 1)
-        (push (char-to-string (elt xah-brackets $x))
-              xah-right-brackets)))
-    (setq xah-right-brackets (reverse xah-right-brackets)))
-  (defun xah-backward-left-bracket ()
-    "Move cursor to the previous occurrence of left bracket.
-  The list of brackets to jump to is defined by `xah-left-brackets'.
-  URL `http://ergoemacs.org/emacs/emacs_navigating_keys_for_brackets.html'
-  Version 2015-10-01"
-    (interactive)
-    (re-search-backward (regexp-opt xah-left-brackets) nil t))
-
-  (defun xah-forward-right-bracket ()
-    "Move cursor to the next occurrence of right bracket.
-  The list of brackets to jump to is defined by `xah-right-brackets'.
-  URL `http://ergoemacs.org/emacs/emacs_navigating_keys_for_brackets.html'
-  Version 2015-10-01"
-    (interactive)
-    (re-search-forward (regexp-opt xah-right-brackets) nil t))
-#+END_SRC
+#+END_SR
 **** Semicolon to colon
 #+BEGIN_SRC emacs-lisp
   (general-nmap ";" 'evil-ex)
@@ -313,90 +270,11 @@ For visual-line mode, a custom function has to be defined.
   (general-define-key
    :states '(motion normal)
    "Y" 'evil-yank-line)
-#+end_src
-**** Auto tangle
-#+begin_src emacs-lisp
-  (use-package org-auto-tangle
-    :defer t
-    :hook (org-src-mode . org-auto-tangle-mode))
-#+end_src
-** =helm=
-*** Initialize =helm= 
- #+BEGIN_SRC emacs-lisp
-     (use-package helm
-                  :ensure t
-                  ;; :bind (("M-x" . helm-M-x))
-                  :delight helm-mode
-                  ;:init (helm-mode 1)
-                  ;; :config (helm-autoresize-mode t)
-                  )
-
-   (general-define-key
-    :states '(motion normal visual insert)
-    ;; :keymaps 'override
-      "C-x b" 'helm-mini)
- #+END_SRC
-*** vim-like bindings in helm
-#+BEGIN_SRC emacs-lisp
-  (use-package hydra)
-  (defhydra helm-like-unite (:hint nil
-                             :color pink)
-    "
-  Nav ^^^^^^^^^        Mark ^^          Other ^^       Quit
-  ^^^^^^^^^^------------^^----------------^^----------------------
-  _K_ ^ ^ _k_ ^ ^     _m_ark           _v_iew         _i_: cancel
-  ^↕^ _h_ ^✜^ _l_     _t_oggle mark    _H_elp         _o_: quit
-  _J_ ^ ^ _j_ ^ ^     _U_nmark all     _d_elete
-  ^^^^^^^^^^                           _f_ollow: %(helm-attr 'follow)
-  "
-    ;; arrows
-    ("h" helm-beginning-of-buffer)
-    ("j" helm-next-line)
-    ("k" helm-previous-line)
-    ("l" helm-end-of-buffer)
-    ;; beginning/end
-    ("g" helm-beginning-of-buffer)
-    ("G" helm-end-of-buffer)
-    ;; scroll
-    ("K" helm-scroll-other-window-down)
-    ("J" helm-scroll-other-window)
-    ;; mark
-    ("m" helm-toggle-visible-mark)
-    ("t" helm-toggle-all-marks)
-    ("U" helm-unmark-all)
-    ;; exit
-    ("<escape>" keyboard-escape-quit "" :exit t)
-    ("o" keyboard-escape-quit :exit t)
-    ("i" nil)
-    ;; sources
-    ("}" helm-next-source)
-    ("{" helm-previous-source)
-    ;; rest
-    ("H" helm-help)
-    ("v" helm-execute-persistent-action)
-    ("d" helm-persistent-delete-marked)
-    ("f" helm-follow-mode))
-#+END_SRC
-** =company=
-#+BEGIN_SRC emacs-lisp
-  (use-package company
-    :diminish company-mode)
-  (add-hook 'after-init-hook 'global-company-mode)
-#+END_SRC
-
-#+BEGIN_SRC emacs-lisp
-  (general-define-key
-   :keymaps 'company-active-map
-   "C-j" 'company-select-next
-   "C-k" 'company-select-previous
-   )
-#+END_SRC
-** =avy=
-=avy= is a package for navigating the screen by typing fragments of words.
+#+end_src 
+** =avy=: navigate by typing fragments
 #+BEGIN_SRC emacs-lisp
   (use-package avy)
 #+END_SRC
-
 Use =F= to type characters and show shortcuts to jump to all visible on screen (like in cVim).
 #+BEGIN_SRC emacs-lisp
   (general-nmap "F" 'avy-goto-char-timer)
@@ -404,108 +282,62 @@ Use =F= to type characters and show shortcuts to jump to all visible on screen (
 
 Use =<leader>o= to do the same, but for org headings.
 #+BEGIN_SRC emacs-lisp
-  ;; (my-leader-def :keymaps 'org-mode-map
-  ;;   "o" 'avy-org-goto-heading-timer
+  (my-leader-def :states '(motion normal visual) :keymaps 'org-mode-map
+    "o" 'avy-org-goto-heading-timer
+    )
+#+END_SRC
+** =evil-surround=: you surround a word
+#+BEGIN_SRC emacs-lisp
+  ;; (use-package evil-surround
+  ;;   :ensure t
+  ;;   :config
+  ;;   (global-evil-surround-mode 1)
   ;;   )
 #+END_SRC
-** =evil-surround=
+** =yasnippet=: snippet
 #+BEGIN_SRC emacs-lisp
-(use-package evil-surround
-  :ensure t
-  :config
-  (global-evil-surround-mode 1))
-#+END_SRC
-** =yasnippet=
-*** Install base =yasnippet=.
-#+BEGIN_SRC emacs-lisp
-  (use-package yasnippet)
+  (use-package yasnippet
+    :diminish yasnippet-mode)
   (yas-global-mode 1)
-#+END_SRC
-*** Install snippets.
-#+BEGIN_SRC emacs-lisp
-(use-package yasnippet-snippets)
-#+END_SRC
-*** Set local snippet directory.
-#+BEGIN_SRC emacs-lisp
+  (use-package yasnippet-snippets)
   (setq yas-snippet-dirs
         '("~/.emacs.d/snippets"))
 #+END_SRC
-** =disable-mouse=
-*** Disable the mouse in all buffers.
+
+** =auctex=: latex help
 #+BEGIN_SRC emacs-lisp
-  (use-package disable-mouse)
-  (mapc #'disable-mouse-in-keymap
-        (list evil-motion-state-map
-              evil-normal-state-map
-              evil-visual-state-map
-              evil-insert-state-map))
-#+END_SRC
-** =benchmark-init=
-#+BEGIN_SRC emacs-lisp
-(use-package benchmark-init
-  :ensure t
-  :config
-  ;; To disable collection of benchmark data after init is done.
-  (add-hook 'after-init-hook 'benchmark-init/deactivate))
-#+END_SRC
-** =AUCTeX=
-#+BEGIN_SRC emacs-lisp
-  ;; (use-package tex
-  ;;   :ensure auctex)
   (use-package auctex
     :defer t
     :ensure t)
 #+END_SRC
-** =projectile=
-#+begin_src emacs-lisp
-  (use-package projectile
-    :init (setq projectile-project-search-path '("~/projects/"))
-    :ensure t
-    :config (projectile-mode t))
-#+end_src
-** =uniquify=
+
+** =uniquify=: make buffer names unique
 #+begin_src emacs-lisp
   (require 'uniquify)
   (setq uniquify-buffer-name-style 'forward)
 #+end_src
-** =which-key=
+
+** =which-key=: help with incomplete key binds
 #+begin_src emacs-lisp
   (use-package which-key
-  :config (which-key-mode))
+    :config (which-key-mode))
 #+end_src
-** =eaf= (emacs application framework)
-#+begin_src emacs-lisp
-  ;; (use-package eaf
-  ;;   :load-path "~/.emacs.d/site-lisp/emacs-application-framework"
-  ;;   :custom
-  ;;   (eaf-browser-continue-where-left-off t)
-  ;;   (eaf-browser-enable-adblocker t)
-  ;;   (browse-url-browser-function 'eaf-open-browser))
-  ;; (require 
-  ;; '
-  ;;eaf-browser)
-#+end_src
-** =marginalia=
+*** TODO figure out how to cycle pages in this thing
+** =marginalia=: show info in margins in minibuffers
 #+begin_src emacs-lisp
   (use-package marginalia
     :bind (:map minibuffer-local-map
                 ("M-A" . marginalia-cycle))
     :init (marginalia-mode))
 #+end_src
-** =vertico=
-Kind of like helm
+** =company=: completion when typing normal text
 #+begin_src emacs-lisp
-  (use-package vertico
-    :init (vertico-mode)
-    :config
-    (file-name-shadow-mode 1)
-    (add-hook 'rfn-eshadow-update-overlay-hook #'vertico-directory-tidy)
-    )
-  (use-package savehist
-    :init (savehist-mode))
+  (use-package company
+    ;; :diminish company-mode
+    :hook (after-init . global-company-mode)
+    ) 
 #+end_src
-** =orderless=
-Out of order searching in minibuffer
+** =orderless=: out of order searching in minibuffer
 #+begin_src emacs-lisp
   (use-package orderless
     :ensure t
@@ -516,83 +348,39 @@ Out of order searching in minibuffer
     )
 
 #+end_src
-** =consult=
-#+begin_src emacs-lisp
-     (use-package consult
-       :ensure t)
-    ;; (define-key evil-normal-state-map (kbd "C-p") 'consult-buffer)
-
-  ;; (general-define-key
-     ;; :states '(motion normal)
-     ;; "C-/" 'consult-line)
-#+end_src
-** =embark=
-#+begin_src emacs-lisp
-  (use-package embark
-    :ensure t
-    :bind (
-           :map minibuffer-local-map
-           ("C-c C-c" . embark-collect)
-           ("C-c C-e" . embark-export)))
-  (use-package embark-consult
-    :ensure t)
-
-  (general-define-key
-   :states '(motion normal insert)
-   "C-." 'embark-act)
-
-  ;; don't confirm
-  (setf (alist-get 'kill-buffer embark-pre-action-hooks) ())
-
-  ;; don't embark--restart
-  (setf (alist-get 'kill-buffer embark-post-action-hooks) ())
-
-  ;; don't quit
-  (setq embark-quit-after-action '((kill-buffer . nil) (t . t)))
-
-  ;; bind C-k to embark kill-buffer
-  ;; (defvar my-consult-buffer-map
-  ;;   (let ((map (make-sparse-keymap)))
-  ;;     (keymap-set map "C-k" "C-. k")
-  ;;   map))
-  ;; (consult-customize consult-buffer :keymap my-consult-buffer-map)
-#+end_src
-
-** =ace-window=
-#+begin_src emacs-lisp
-  (use-package ace-window
-    :ensure t
-    :bind (:map evil-motion-state-map("C-w C-w" . ace-window))
-    :config
-    (setq aw-keys '(?a ?s ?d ?f ?g ?h ?j ?k ?l))
-    (setq aw-scope 'frame)
-    )
-#+end_src
-** Icons
-#+begin_src emacs-lisp
-  (use-package all-the-icons
-    :if (display-graphic-p))
-  (use-package all-the-icons-completion
-    :after (marginalia all-the-icons)
-    :hook (marginalia-mode . all-the-icons-completion-marginalia-setup)
-    :init (all-the-icons-completion-mode))
-#+end_src
-** =ivy=, =swiper, counsel=
+** =ivy=: completion when doing emacs stuff
 #+begin_src emacs-lisp
   (use-package ivy
     :ensure t
     :config
     (setq ivy-use-virtual-buffers t
-          ivy-count-format "%d/%d "))
-  (use-package swiper
+          ivy-count-format "%d%d ")
+    ;; ivy mode for nicer find-file (and other stuff probably)
+    (ivy-mode t))
+#+end_src
+** =helm=: completion framework for everything
+#+begin_src emacs-lisp
+  (use-package helm
     :ensure t
-    :config
-    ; This makes it so swiper doesn't lag randomly
-    (setq swiper-use-visual-line nil
-          swiper-use-visual-line-p (lambda (a) nil))
-    )
+    ;; :init (helm-mode 1))
+  )
+
+   (general-define-key
+    :states '(motion normal visual insert)
+    ;; :keymaps 'override
+      "C-x b" 'helm-mini)
+#+end_src
+** =swiper/counsel=: search through lines
+#+begin_src emacs-lisp
   (use-package counsel
     :ensure t)
+  (use-package swiper
+  :ensure t
+  :config
+  ; This makes it so swiper doesn't lag randomly
+  (setq swiper-use-visual-line nil
+        swiper-use-visual-line-p (lambda (a) nil))
+  )
   (defun my-swiper-last ()
     "Run swiper with the last input."
     (interactive)
@@ -608,103 +396,45 @@ Out of order searching in minibuffer
    "C-N" 'my-swiper-last
    )
 #+end_src
-** =dired-subtree=
-#+begin_src emacs-lisp
-  (use-package dired-subtree
-    :ensure t
-    :after dired
-    :bind (:map dired-mode-map
-               ("<tab>" . dired-subtree-toggle) 
-               ("<backtab>" . dired-subtree-cycle)
-   ) 
-  )
-#+end_src
-** =magit=
-#+begin_src emacs-lisp
-  (use-package magit
-    :ensure t
-    ;; :config (add-to-list 'evil-motion-state-modes 'magit-mode)
-    )
-#+end_src
-** =amx=
-#+begin_src emacs-lisp
-  (use-package amx)
-#+end_src
-** =backward-forward=
-#+begin_src emacs-lisp
-  (use-package backward-forward)
-#+end_src
 * Major modes
 ** =org-mode=
 *** Display settings
-**** Hide emphasis markers (/, =, *, etc).
+**** Show emphasis markers (/, =, *, etc)
 #+BEGIN_SRC emacs-lisp
- (setq org-hide-emphasis-markers t)
+  (setq org-hide-emphasis-markers nil)
 #+END_SRC
-**** Disable line numbers in =org-mode=.
+**** Disable line numbers in =org-mode=
  #+BEGIN_SRC emacs-lisp
  (add-hook 'org-mode-hook (lambda () (setq-local display-line-numbers nil)))
  #+END_SRC
-**** Use an arrow instead of the ellipsis.
+**** Use an arrow instead of the ellipsis
  #+BEGIN_SRC emacs-lisp
    (setq org-ellipsis "↴")
  #+END_SRC
-**** Don't underline the ellipsis.
+**** Don't underline the ellipsis
 #+BEGIN_SRC emacs-lisp
   (custom-set-faces '(org-ellipsis ((t (:underline nil)))))
 #+END_SRC
-**** Make tab act correctly in source code blocks.
+**** Make tab act correctly in source code blocks
  #+BEGIN_SRC emacs-lisp
    (setq org-src-tab-acts-natively t)
  #+END_SRC
-**** Use syntax highlighting in source blocks.
+**** Use syntax highlighting in source blocks
 #+BEGIN_SRC emacs-lisp
   (setq org-src-fontify-natively t)
 #+END_SRC
-**** Open native source code buffer in the current window.
+**** Open native source code buffer in the current window
  #+BEGIN_SRC emacs-lisp
    (setq org-src-window-setup 'current-window)
  #+END_SRC
-**** Change the font and size depending on heading level.
-Use a sans-serif font to display org headings, and decrease the size depending on the heading level.
- #+BEGIN_SRC emacs-lisp
-   ;; (let* ((base-font-color     (face-foreground 'default nil 'default))
-   ;;        (headline           `(:inherit default :weight bold)))
-   ;;   (custom-theme-set-faces 'user
-   ;;     		      `(org-level-8 ((t (,@headline))))
-   ;;     		      `(org-level-7 ((t (,@headline))))
-   ;;     		      `(org-level-6 ((t (,@headline))))
-   ;;     		      `(org-level-5 ((t (,@headline))))
-   ;;     		      `(org-level-4 ((t (,@headline :height 1.1
-   ;;     						    :foreground "goldenrod"))))
-   ;;     		      `(org-level-3 ((t (,@headline :height 1.25
-   ;;     						    :foreground "SeaGreen2"))))
-   ;;     		      `(org-level-2 ((t (,@headline :height 1.5
-   ;;     						    :foreground "DarkOrange"))))
-   ;;     		      `(org-level-1 ((t (,@headline :height 1.75
-   ;;     						    :foreground "DarkOrchid1"))))
-   ;;     		      `(org-document-title ((t (,@headline :height 1.5 :underline nil))))))
- #+END_SRC
-**** Show timestamps when a TODO is marked as done.
+**** Show timestamps when a TODO is marked as done
  #+BEGIN_SRC emacs-lisp
    (setq org-log-done 'time)
  #+END_SRC
-**** Indent mode
-Use =org-indent-mode= for better list-like behavior, and nice indenting.
+**** Indent mode: indents headings and hides leading asterisks
 #+BEGIN_SRC emacs-lisp
   (add-hook 'org-mode-hook 'org-indent-mode)
 #+END_SRC
-**** =org-bullets=
-***** Use fancier org bullets, and hook it to =org-mode=.
-  #+BEGIN_SRC emacs-lisp
-    ;; (use-package org-bullets
-    ;;   :init
-    ;;   (add-hook 'org-mode-hook #'org-bullets-mode))
-  #+END_SRC
-***** Set the list of characters to use for bullets.
- #+BEGIN_SRC emacs-lisp
-   ;; (setq org-bullets-bullet-list '("⇨" "→"))
- #+END_SRC
 **** Highlight outlines of source blocks.
 #+BEGIN_SRC emacs-lisp
   ;; (defface org-block-begin-line
@@ -731,6 +461,10 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
     ;; (make-local-variable 'evil-insert-state-entry-hook) ;; making this hook act only locally in the buffer where org-mode-hook has been called
     ;; (add-hook 'evil-insert-state-entry-hook #'org-edit-src-code)
     ;; )) 
+#+end_src
+**** Strikethrough finished TODO items
+#+begin_src emacs-lisp
+  (set-face-attribute 'org-headline-done nil :strike-through t)
 #+end_src
 *** Export settings
 **** Disable the HTML export postamble.
@@ -780,6 +514,7 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
 #+END_SRC
 *** Keybindings
 #+BEGIN_SRC emacs-lisp
+  ;; org mode keybindings
   (general-nmap
     :keymaps 'org-mode-map
     "TAB" 'org-cycle
@@ -791,17 +526,78 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
     "C-j" 'org-metadown
     "C-k" 'org-metaup
     )
+
+  ; global keybindings
+  (general-define-key
+   :prefix "C-c"
+   "c" 'org-capture
+   "a" 'org-agenda
+   "j" '(lambda () (interactive) (find-file-other-window "~/org/journal.org")))
 #+END_SRC
 *** Capture templates
 #+BEGIN_SRC emacs-lisp
-  (setq dp/template-dir "~/.emacs.d/org-templates")
-  (setq org-capture-templates
-        '(("j" ; Hotkey
-           "Journal entry" ; Name
-           entry ; Type
-           (file+olp+datetree "~/.emacs.d/journal.org") ; Heading type and filename
-           (file "~/.emacs.d/org-templates/journal.org")) ; Template content
-          ))
+      (setq dp/template-dir "~/.emacs.d/org-templates")
+      (setq org-default-notes-file "~/org/inbox.org")
+      (setq org-capture-templates
+            '(("j" ; Hotkey
+               "Journal entry" ; Name
+               entry ; Type
+               (file+olp+datetree "~/org/journal.org" "Journal") ; Heading type and filename
+               "* %U\n%?") ; Template content
+              ("i" "Inbox" entry (file+olp+datetree "~/org/journal.org" "Inbox"))
+              ("w" "Wishlist" entry (file+headline "~/org/journal.org" "Wishlist"))
+              ("t" "TODO" entry
+               (file+headline "~/org/journal.org" "Todo")
+               "* TODO %?\n %U")
+              ("b" "Job applied" entry
+               (file "~/org/jobs.org")
+               "* %?\n %U")
+              ))
+
+      ;; Clean up frame after capturing from my keyboard shortcut
+      ;; https://baty.net/posts/2026/02/global-org-capture-shortcut-in-kde/
+      ;; (defun my/org-capture-finalize-hook ()
+        "Close frame after org-capture if it was opened for capture."
+      ;;   (when (and (> (length (frame-list)) 1)  ; More than one frame
+      ;;              (frame-parameter nil 'client)) ; Frame created by emacsclient
+      ;;     (delete-frame)))
+
+      ;; (add-hook 'org-capture-after-finalize-hook 'my/org-capture-finalize-hook)
+      ;; note: the above has a problem where it sometimes closes the frame
+      ;;       when i capture from a normal emacs instance
+
+      ;; trying this. stolen from
+      ;; https://www.reddit.com/r/emacs/comments/74gkeq/system_wide_org_capture/
+      (defadvice org-switch-to-buffer-other-window
+        (after supress-window-splitting activate)
+      "Delete the extra window if we're in a capture frame"
+      (if (equal "capture popup" (frame-parameter nil 'name))
+          (delete-other-windows)))
+
+    (defun activate-capture-frame ()
+      "run org-capture in capture frame"
+      (select-frame-by-name "capture popup")
+      (switch-to-buffer (get-buffer-create "*scratch*"))
+      (org-capture)) 
+
+    (defun activate-agenda-frame ()
+      "run org-agenda in agenda frame"
+      (select-frame-by-name "agenda popup")
+      (switch-to-buffer (get-buffer-create "*scratch*"))
+      (org-agenda)
+      (delete-other-windows)) 
+
+    (defadvice org-capture-finalize
+        (after delete-capture-frame activate)
+      "Advise capture-finalize to close the frame"
+      (when (and (equal "capture popup" (frame-parameter nil 'name))
+                 (not (eq this-command 'org-capture-refile)))
+        (delete-frame)))
+
+  (defadvice org-capture-refile
+      (after delete-capture-frame activate)
+    "Advise org-refile to close the frame"
+    (delete-frame))
 #+END_SRC
 *** =evil= integration
 [[https://github.com/GuiltyDolphin/org-evil][=org-evil=]] is a set of bindings for =org-mode= that make it more useable with =evil= keybindings.
@@ -829,32 +625,12 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
           "pdflatex -interaction nonstopmode -output-directory %o %f")
 )
 #+END_SRC
-*** Use =org-ref= for nice references
-#+BEGIN_SRC emacs-lisp
-  (use-package org-ref
-    :ensure t)
-#+END_SRC
-
 ** =latex-mode=
-*** Use =LaTex-math-mode.=
+*** Use =LaTex-math-mode= for macros like =`a= etc. for greeks
 #+BEGIN_SRC emacs-lisp
 (add-hook 'LaTeX-mode-hook 'LaTeX-math-mode)
 #+END_SRC
-*** Set custom leader and some commands.
-#+BEGIN_SRC emacs-lisp
-  ;; (custom-set-variables
-  ;;  ;; custom-set-variables was added by Custom.
-  ;;  ;; If you edit it by hand, you could mess it up, so be careful.
-  ;;  ;; Your init file should contain only one such instance.
-  ;;  ;; If there is more than one, they won't work right.
-  ;;  '(LaTeX-math-abbrev-prefix "`"))
-  ;; ;; (setq TeX-electric-sub-and-superscript nil)
-  ;; (
-   (setq TeX-electric-math nil)
-  ;; ;
-  ;(setq LaTeX-math-list '((kbd "<C-i>") "\^{-1}"))
-#+END_SRC
-*** Use =zathura= as the PDF viewer.
+*** Use =zathura= as the PDF viewer
 #+BEGIN_SRC emacs-lisp
   (setq TeX-view-program-selection '((output-pdf "Zathura"))
         TeX-view-program-list '(("PDF Tools" TeX-pdf-tools-sync-view))
@@ -871,21 +647,6 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
           (LaTeX-add-environments "align")
           (LaTeX-add-environments "align*")
           (LaTeX-add-environments "parts")))
-#+END_SRC
-** Assembly
-#+BEGIN_SRC emacs-lisp
-  (add-hook 'asm-mode-hook (lambda () (setq tab-stop-list (number-sequence 4 60 4))))
-#+END_SRC
-** C mode
-#+BEGIN_SRC emacs-lisp
-(setq c-basic-offset 4)
-#+END_SRC
-** Markdown
-#+BEGIN_SRC emacs-lisp
-(defun markdown-html (buffer)
-  (princ (with-current-buffer buffer
-    (format "<!DOCTYPE html><html><title>Impatient Markdown</title><xmp theme=\"united\" style=\"display:none;\"> %s  </xmp><script src=\"http://strapdownjs.com/v/0.2/strapdown.js\"></script></html>" (buffer-substring-no-properties (point-min) (point-max))))
-  (current-buffer)))
 #+END_SRC
 ** =dired=
 #+begin_src emacs-lisp
@@ -909,134 +670,43 @@ Use =org-indent-mode= for better list-like behavior, and nice indenting.
   (use-package all-the-icons-dired
     :hook (dired-mode . all-the-icons-dired-mode))
 #+end_src
-* UI options
-** Theme
-#+BEGIN_SRC emacs-lisp
-  (use-package modus-themes)
-  ;; (load-theme 'modus-vivendi t)
-  (setq modus-themes-variable-pitch-ui nil)
-#+END_SRC
-** Font
-Use my preferred font if possible. Otherwise use basic monospace.
-#+BEGIN_SRC emacs-lisp
-  ;; (if (member "FantasqueSansMono Nerd Font Mono" (font-family-list))
-  ;;     (set-fontset-font nil 'ascii (font-spec
-  ;;                                   :family "FantasqueSansMono Nerd Font Mono"
-  ;;                                   :size 12.0)
-  ;;                       nil)
-  ;;    (set-fontset-font nil 'ascii (font-spec
-  ;;                                  :family "Liberation Mono"
-  ;;                                  :size 12.0)
-  ;;                      nil))
-  (add-to-list 'default-frame-alist '(font . "FantasqueSansM Nerd Font-14"))
-  ;; (add-to-list 'default-frame-alist '(font . "Aporetic Sans Mono-14"))
-#+END_SRC
-** Window size
-#+BEGIN_SRC emacs-lisp
-  (when window-system (set-frame-size (selected-frame) 90 45))
-#+END_SRC
-** Modeline
-*** Use =powerline= as the modeline.
- #+BEGIN_SRC emacs-lisp
-   ;; (use-package powerline)
- #+END_SRC
-*** Use =powerline-evil= to show the evil status indicator.
- #+BEGIN_SRC emacs-lisp
-   ;; (use-package powerline-evil)
-   ;; (powerline-evil-vim-color-theme)
- #+END_SRC
-*** Hide most minor modes I don't care about.
- #+BEGIN_SRC emacs-lisp
-   ;; (delight '((undo-tree-mode nil undo-tree)
-   ;; 	   (xref-etags-mode nil)
-   ;; 	   (superword-mode nil superword)
-   ;; 	   (subword-mode nil subword)
-   ;; 	   (table-mode-indicator nil table)
-   ;; 	   (table-fixed-width-mode nil table)
-   ;; 	   (company-search-mode nil company)
-   ;; 	   (company-mode nil company)
-   ;; 	   (undo-tree-visualizer-selection-mode nil undo-tree)
-   ;; 	   (flyspell-mode nil flyspell)
-   ;; 	   (eldoc-mode nil eldoc)))
- #+END_SRC
-*** =telephone-line=
- #+BEGIN_SRC emacs-lisp
-   ;;       (use-package telephone-line)
-   ;;       (telephone-line-mode 1)
-   ;;    (setq telephone-line-lhs
-   ;;          '((evil   . (telephone-line-evil-tag-segment))
-   ;;            (accent . (telephone-line-vc-segment
-   ;;                       telephone-line-erc-modified-channels-segment
-   ;;                       telephone-line-process-segment))
-   ;;            (nil    . (telephone-line-minor-mode-segment telephone-line-buffer-segment))))
-   ;;    (setq telephone-line-rhs
-   ;;          '((nil    . (telephone-line-misc-info-segment))
-   ;;            (accent . (telephone-line-major-mode-segment))
-   ;;            (evil   . (telephone-line-airline-position-segment))))
-   ;; (setq telephone-line-primary-left-separator 'telephone-line-cubed-left
-   ;;       telephone-line-secondary-left-separator 'telephone-line-cubed-hollow-left
-   ;;       telephone-line-primary-right-separator 'telephone-line-cubed-right
-   ;;       telephone-line-secondary-right-separator 'telephone-line-cubed-hollow-right)
-   ;; (setq telephone-line-height 24
-   ;;       telephone-line-evil-use-short-tag t)
- #+END_SRC
-*** =mood-line=
+** obsidian
 #+begin_src emacs-lisp
-    (use-package mood-line
-      :config (mood-line-mode)
-      :custom (mood-line-glyph-alist mood-line-glyphs-unicode))
-#+end_src
-** =whitespace-mode=
-Highlight characters that go past 80 columns.
-#+BEGIN_SRC emacs-lisp
-  (setq whitespace-style '(lines-tail))
-  (global-whitespace-mode t)
-#+END_SRC
-** Indent guides
-#+BEGIN_SRC emacs-lisp
-  (use-package highlight-indent-guides)
-  (setq highlight-indent-guides-method 'column)
-  (setq highlight-indent-guides-responsive 'stack)
-  (setq highlight-indent-guides-delay 0)
-  ; Use it in programming and org-mode
-  ;; (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
-  ;; (add-hook 'org-mode-hook 'highlight-indent-guides-mode)
-#+END_SRC
-** Show matching parenthesis pairs.
-#+BEGIN_SRC emacs-lisp
-  (setq show-paren-delay 0)
-  (show-paren-mode t)
-#+END_SRC
-** Word wrapping
-#+BEGIN_SRC emacs-lisp
-  (global-visual-line-mode t)
-#+END_SRC
-** Dim unfocused buffers
-#+BEGIN_SRC emacs-lisp
-  ;; (use-package dimmer
-  ;;   :delight dimmer-mode)
-#+END_SRC
-** Misc
-*** Use fancy symbols.
- #+BEGIN_SRC emacs-lisp
- (global-prettify-symbols-mode t)
- #+END_SRC
-*** Highlight the current line.
- #+BEGIN_SRC emacs-lisp
- ;; (global-hl-line-mode)
- #+END_SRC
+(use-package obsidian
+  :config
+  (global-obsidian-mode t)
+  (obsidian-backlinks-mode 0)
+  :custom
+  ;; location of obsidian vault
+  (obsidian-directory "~/Dropbox/obsidian/vault")
+  ;; Default location for new notes from `obsidian-capture'
+  (obsidian-inbox-directory "Inbox")
+  ;; Useful if you're going to be using wiki links
+  (markdown-enable-wiki-links t)
 
+  ;; These bindings are only suggestions; it's okay to use other bindings
+  :bind (:map obsidian-mode-map
+              ;; Create note
+              ("C-c C-n" . obsidian-capture)
+              ;; If you prefer you can use `obsidian-insert-wikilink'
+              ("C-c C-l" . obsidian-insert-link)
+              ;; Open file pointed to by link at point
+              ("C-c C-o" . obsidian-follow-link-at-point)
+              ;; Open a different note from vault
+              ("C-c C-p" . obsidian-jump)
+              ;; Follow a backlink for the current file
+              ("C-c C-b" . obsidian-backlink-jump)))
+#+end_src
 * Editing
-** Turn on subword mode for camel case fun.
+** Turn on subword mode (for camel case)
  #+BEGIN_SRC emacs-lisp
    (global-subword-mode 1)
-   (delight 'subword-mode)
  #+END_SRC
-** Use a top/bottom margin.
+** Use a top/bottom scroll margin
  #+BEGIN_SRC emacs-lisp
    (setq scroll-margin 2)
  #+END_SRC
-** Keep the cursor in the same spot when scrolling.
+** Keep the cursor in the same spot when scrolling
  #+BEGIN_SRC emacs-lisp
    (setq scroll-preserve-screen-position t)
  #+END_SRC
@@ -1063,7 +733,7 @@ Highlight characters that go past 80 columns.
    ;; (define-key evil-normal-state-map (kbd (concat leader "c SPC"))
    ;;   'normal-mode-toggle-comment)
  #+END_SRC
-** Use spaces and not tabs.
+** Use spaces and not tabs
  #+BEGIN_SRC emacs-lisp
    (setq-default indent-tabs-mode nil)
    (setq tab-width 4)
@@ -1073,26 +743,46 @@ Highlight characters that go past 80 columns.
 #+begin_src emacs-lisp
   (use-package smartparens
     :ensure smartparens
-    :hook (prog-mode)
-    :config (require 'smartparens-config))
+    :hook (prog-mode . smartparens-strict-mode) 
+    :config
+    (require 'smartparens-config)
+    (show-smartparens-global-mode t)
+    )
 #+end_src
-*** =evil-smartparens=
+* UI
+** Font
 #+begin_src emacs-lisp
-  ;; (use-package evil-smartparens)
-
-  ;; (add-hook 'smartparens-enabled-hook #'evil-smartparens-mode)
+  (add-to-list 'default-frame-alist '(font . "FantasqueSansM Nerd Font-14"))
 #+end_src
-** Expand region
+** Modeline: =mood-line=
 #+begin_src emacs-lisp
-  (use-package expand-region
-      :bind ("C-=" . er/expand-region))
+  (use-package mood-line
+    :config (mood-line-mode)
+    :custom (mood-line-glyph-alist mood-line-glyphs-unicode))
+  ;; https://github.com/emacsmirror/mood-line
+  (setq mood-line-format
+      (mood-line-defformat
+       :left
+       (((mood-line-segment-modal)         . " ")
+        ((mood-line-segment-buffer-status) . " ")
+        ((mood-line-segment-buffer-name)   . " : ")
+        (mood-line-segment-major-mode))
+       :right
+       (((mood-line-segment-scroll)             . " ")
+        ((mood-line-segment-cursor-position)    . "  ")
+        ((when (mood-line-segment-checker) "|") . "  ")
+        ((mood-line-segment-checker)            . "  "))))
 #+end_src
-* Startup
-** =dired= on startup.
+** Show matching parens
 #+BEGIN_SRC emacs-lisp
-  ;; (dired "~")
+  (setq show-paren-delay 0)
+  (show-paren-mode t)
 #+END_SRC
-* Notes
-** Todo list [0/2]
-*** TODO Make a custom writing mode
-*** TODO Use hydra for templates
+** Visual line mode
+#+BEGIN_SRC emacs-lisp
+  (global-visual-line-mode t)
+#+END_SRC
+* Tasks
+** TODO why does it go into emacs state when reloading this file?
+
+
