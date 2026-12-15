@@ -4,11 +4,11 @@
 # Launch a blank frame
 # Start the client if it's not already there
 launch () { 
-    emacsclient -c "$@" 
+    emacsclient -c ~
     if [ "$?" -eq 1 ]
     then
         emacs --daemon
-        emacsclient -c "$@"
+        emacsclient -c ~
     fi
 }
 
