@@ -327,7 +327,10 @@ exec --no-startup-id nm-applet
 #exec --no-startup-id nitrogen --restore
 # sets the wallpaper to the last used wallpaper as set by feh
 #exec --no-startup-id source ~/.fehbg
-exec_always --no-startup-id wal -n -i ~/Pictures/wallpapers && cat ~/.cache/wal/wal | xargs feh --bg-fill
+
+# TODO: have this be in one place with the manual wallpaper setter script
+exec --no-startup-id wal --contrast 4 -n -i ~/Pictures/wallpapers && cat ~/.cache/wal/wal | xargs feh --bg-fill
+
 # Shutdown mode
 set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (p) shutdown
 mode "$mode_system" {

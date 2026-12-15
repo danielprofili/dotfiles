@@ -24,6 +24,10 @@ configs () {
 
 # switch the monitor wacom is on
 tabletswitch () {
+    statefile="/tmp/wacom_display_state"
+    [ ! -f "$statefile" ] && echo "0" > "$statefile"
+    read disp < "$statefile"
+
     disp=$(cat tablet_state)
     # echo $disp
     if [ $disp == 0 ]
@@ -32,7 +36,7 @@ tabletswitch () {
     else
         disp=0
     fi
-    echo $disp > tablet_state
+    echo $disp > "$statefile"
 
     xsetwacom --set "HUION Huion Tablet Pen stylus" MapToOutput HEAD-$disp
 }
