@@ -149,6 +149,7 @@ alias l="ls -lAHF --group-directories-first"
 
 # Set path
 export PATH=/home/daniel/bin:$PATH
+export PATH=/home/daniel/bin/scripts:$PATH
 #export PATH="/usr/local/krb5/bin:$PATH"
 #export KRB5_CONFIG=/etc/krb5.conf
 
@@ -185,3 +186,9 @@ cdirf() {
 	cd "${_%/*}"
 }
 alias cdir="cdirf"
+
+# dotnetup: begin
+if [ -x '/home/daniel/.dotnetup/dotnetup' ]; then
+    eval "$('/home/daniel/.dotnetup/dotnetup' env script --shell bash --dotnet --dotnetup)"
+fi
+# dotnetup: end

@@ -212,35 +212,28 @@ bindsym $mod+r workspace next_on_output
 
 bindsym $mod+b workspace back_and_forth
 
-# Some useful scripts
+# Desktop utility scripts
+bindsym $mod+c exec --no-startup-id ~/bin/scripts/desktop_utils.sh
+
+# i3 scripts
+# general util script
+bindsym $mod+u exec --no-startup-id ~/.config/i3/scripts/i3_utils.sh
+
 bindsym $mod+Shift+Return exec --no-startup-id ~/.config/i3/scripts/empty_workspace.sh
-bindsym $mod+c exec --no-startup-id ~/bin/configs.sh
-bindsym $mod+Shift+r exec --no-startup-id ~/.config/i3/rename_workspace.sh
-bindsym $mod+u exec --no-startup-id ~/.config/i3/i3keys.sh
-# bindsym $mod+Shift+Tab exec --no-startup-id python ~/.config/i3/cycle-workspace.py
-bindsym $mod+Shift+Tab move workspace to output right
-bindsym $mod+Shift+m exec --no-startup-id ~/.config/i3/move-to-named-ws.sh
-bindsym $mod+Ctrl+comma exec --no-startup-id ~/.config/i3/reorder_workspace.sh left
-bindsym $mod+Ctrl+period exec --no-startup-id ~/.config/i3/reorder_workspace.sh right
-bindsym $mod+shift+u exec --no-startup-id ~/.config/i3/i3keys.sh
+bindsym $mod+Shift+r exec --no-startup-id ~/.config/i3/scripts/rename_workspace.sh
+bindsym $mod+Shift+m exec --no-startup-id ~/.config/i3/scripts/move-to-named-ws.sh
+# bindsym $mod+Ctrl+comma exec --no-startup-id ~/.config/i3/scriptsreorder_workspace.sh left
+# bindsym $mod+Ctrl+period exec --no-startup-id ~/.config/i3/scripts/reorder_workspace.sh right
+
+# output actions
 bindsym $mod+Shift+e move container to output left
 bindsym $mod+x focus output next
-bindsym $mod+Shift+t exec --no-startup-id ~/bin/tablet-switch.sh
-bindsym $mod+shift+w exec --no-startup-id bash ~/bin/wallpaper
+bindsym $mod+Shift+Tab move workspace to output right
 
 # emacs mode
 for_window [title="capture popup"] floating enable
 for_window [title="agenda popup"] floating enable
-set $mode_emacs Emacs: [SPC] open [c]apture [a]genda
-bindsym $mod+Ctrl+c mode "$mode_emacs"
-mode "$mode_emacs" {
-bindsym space exec --no-startup-id ~/bin/emacs.sh, mode default
-bindsym c exec --no-startup-id ~/bin/capture.sh, mode default
-bindsym a exec --no-startup-id ~/bin/agenda.sh, mode default
-
-bindsym Escape mode "default"
-}
-
+bindsym $mod+Ctrl+c exec --no-startup-id ~/bin/scripts/emacs.sh
 
 # move focused container to workspace
 bindsym $mod+Shift+1 move container to workspace number $ws1
@@ -255,7 +248,6 @@ bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
 # reload the configuration file
-bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 # bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)

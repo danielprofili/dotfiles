@@ -1,0 +1,3 @@
+#!/bin/bash
+# exiftool -o . '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d .
+find -exec sh -c "exiftool -o . '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d '{}'"  \;
