@@ -328,8 +328,7 @@ exec --no-startup-id nm-applet
 # sets the wallpaper to the last used wallpaper as set by feh
 #exec --no-startup-id source ~/.fehbg
 
-# TODO: have this be in one place with the manual wallpaper setter script
-exec --no-startup-id wal --contrast 4 -n -i ~/Pictures/wallpapers && cat ~/.cache/wal/wal | xargs feh --bg-fill
+exec --no-startup-id ~/bin/scripts/setwallpaper ~/Pictures/wallpapers
 
 # Shutdown mode
 set $mode_system System (l) lock, (e) logout, (s) suspend, (h) hibernate, (r) reboot, (p) shutdown

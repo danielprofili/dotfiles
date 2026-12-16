@@ -45,14 +45,13 @@ tabletswitch () {
 wallpaper () {
     FOLDER=~/Pictures/wallpapers
 
-    choice=$(nsxiv -rotb $FOLDER/*)
+    choice=$(nsxiv -frotb $FOLDER/*)
     echo $choice
     # wal-fill "$choice"
     if [[ -n "$choice" ]]; then
-        # i3-msg -t run_command restart
-        # sleep 10 
-        wal --contrast 4 -n -i "$choice"
-        feh --bg-fill "$choice" 
+        # NOTE: need to use script's full path here or it won't work
+        # when run by i3
+        ~/bin/scripts/setwallpaper "$choice"
     fi
 }
 

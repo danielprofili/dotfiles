@@ -1,0 +1,6 @@
+#!/bin/bash
+# sets wallpaper using wal and feh
+
+# do it this way so this script can take a specific image or a path to
+# randomly choose a wallpaper from
+wal --contrast 4 -n -i "$1" && cat ~/.cache/wal/wal | xargs feh --bg-fill
