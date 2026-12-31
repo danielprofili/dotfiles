@@ -15,7 +15,7 @@ keybinds () {
     # cmds=$(echo "${binds}" | cut -f3- -d" ")
 
     # Pick choice using rofi dmenu mode
-    choice=$(echo -e "${binds}" | rofi -dmenu)
+    choice=$(echo -e "${binds}" | rofi -dmenu -i)
     cmd=$(echo "${choice}" | cut -f2- -d" ")
     echo $cmd
 
@@ -29,7 +29,7 @@ keybinds () {
 keys=" view keybindings"
 reload=" reload config"
 
-choice=$(echo -e "${keys}\n${reload}\n" | rofi -dmenu -p "i3 utilities")
+choice=$(echo -e "${keys}\n${reload}\n" | rofi -dmenu -i -p "i3 utilities")
 
 case "$choice" in
     *key*) keybinds ;;

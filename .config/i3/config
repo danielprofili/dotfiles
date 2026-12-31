@@ -214,6 +214,7 @@ bindsym $mod+b workspace back_and_forth
 
 # Desktop utility scripts
 bindsym $mod+c exec --no-startup-id ~/bin/scripts/desktop_utils.sh
+bindsym $mod+m exec --no-startup-id ~/bin/scripts/midi-connect.sh
 
 # i3 scripts
 # general util script
@@ -444,3 +445,5 @@ exec_always --no-startup-id source ~/bin/sp
 # trying this to solve emacsclient getting urgent whenever i close a
 # different one
 focus_on_window_activation none
+
+exec --no-startup-id dunst

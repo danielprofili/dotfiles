@@ -31,7 +31,7 @@ then
     # new workspace name typed
     # call the empty workspace script, which returns only the new
     # number if any command line argument is given
-    newnum=$(~/.config/i3/empty_workspace.sh kasjdf)
+    newnum=$(~/.config/i3/scripts/empty_workspace.sh kasjdf)
     # echo $newnum
     # NEWNAME="`zenity --entry --text 'New workspace name: '`"
     # if [[ -n "${NEWNAME}" ]]
