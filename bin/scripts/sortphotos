@@ -1,3 +1,17 @@
 #!/bin/bash
 # exiftool -o . '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d .
-find -exec sh -c "exiftool -o . '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d '{}'"  \;
+
+# try to autodetect inserted SD cards, let the user choose, and sort
+# all photos into Pictures directory
+dcim=$(find /run/ -type d -name DCIM)
+
+choice=$(echo -e "${dcim}" | rofi -dmenu -no-custom -p "camera sd" -l 5) || exit 0
+
+# find $choice -exec sh -c "exiftool -o $choice '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d '{}'"  \;
+# alacritty --hold -e exiftool -r -o . -if '$DateTimeOriginal' '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d "$choice"
+
+alacritty -e bash -c '
+  exiftool "$@"
+  read -rp "Done. Press Enter to close..."
+' _ -progress -fast2 -r -o . -if '$DateTimeOriginal' \
+  '-Directory<DateTimeOriginal' -d ~/Pictures/photo/%Y-%m-%d "$choice"
